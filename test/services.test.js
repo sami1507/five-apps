@@ -183,6 +183,19 @@ test('inventory: stock can never go negative and zones must exist', () => {
   }
 });
 
+test('inventory: two products cannot share a SKU, whatever its case', () => {
+  const { service, cleanup } = setup();
+  try {
+    service.init('inventory', documents.inventory());
+    const [first, second] = documents.inventory().products;
+    expectRejection(() => service.sync('inventory', {
+      ops: [{ op: 'upsert', collection: 'products', record: { ...second, sku: first.sku.toLowerCase() } }],
+    }), 422, 'sku');
+  } finally {
+    cleanup();
+  }
+});
+
 test('inventory summary counts reserved stock and low-stock products', () => {
   const { service, cleanup } = setup();
   try {

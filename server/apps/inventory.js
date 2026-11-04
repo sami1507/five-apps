@@ -71,9 +71,16 @@ module.exports = {
     // Purchase and order lines keep their product id on purpose: history survives deleting a product.
     const problems = [];
     const zoneIds = new Set(doc.zones.map((z) => z.id));
+    const seenSkus = new Map();
     doc.products.forEach((p, i) => {
       if (p.zoneId && !zoneIds.has(p.zoneId)) {
         problems.push({ path: `products[${i}].zoneId`, message: 'refers to a zone that does not exist' });
+      }
+      const key = p.sku.trim().toUpperCase();
+      if (seenSkus.has(key)) {
+        problems.push({ path: `products[${i}].sku`, message: `SKU ${p.sku} is already used by another product` });
+      } else {
+        seenSkus.set(key, i);
       }
     });
     return problems;

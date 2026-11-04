@@ -1,5 +1,6 @@
 'use strict';
 
+const crypto = require('node:crypto');
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -129,7 +130,21 @@ function serveStatic(req, res, pathname, publicDir) {
  * Creates the HTTP server. `dataDir` holds the JSON documents; `publicDir` holds the frontend.
  * Tests pass temporary directories, so nothing outside them is touched.
  */
-function createServer({ dataDir, publicDir, log = true }) {
+/** Checks an HTTP Basic credential ("Basic base64(user:password)") against the expected "user:password". */
+function isAuthorized(req, expected) {
+  const header = req.headers.authorization || '';
+  if (!header.startsWith('Basic ')) return false;
+  const given = Buffer.from(header.slice(6).trim(), 'base64');
+  const wanted = Buffer.from(expected, 'utf8');
+  return given.length === wanted.length && crypto.timingSafeEqual(given, wanted);
+}
+
+/**
+ * Creates the HTTP server. `dataDir` holds the JSON documents; `publicDir` holds the frontend.
+ * `basicAuth` ("user:password") protects everything except /api/health when set.
+ * Tests pass temporary directories, so nothing outside them is touched.
+ */
+function createServer({ dataDir, publicDir, log = true, basicAuth = null }) {
   const store = new DocumentStore(dataDir);
   const service = createService({ store, apps });
   const root = path.resolve(publicDir);
@@ -141,6 +156,16 @@ function createServer({ dataDir, publicDir, log = true }) {
     Object.entries(SECURITY_HEADERS).forEach(([name, value]) => res.setHeader(name, value));
 
     try {
+      if (basicAuth && pathname !== '/api/health' && !isAuthorized(req, basicAuth)) {
+        res.writeHead(401, {
+          'WWW-Authenticate': 'Basic realm="Five apps", charset="UTF-8"',
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Cache-Control': 'no-store',
+        });
+        res.end('Sign in to continue.');
+        return;
+      }
+
       if (pathname === '/api/health') {
         if (req.method !== 'GET') throw new ServiceError(405, 'Use GET.');
         sendJson(res, 200, { status: 'ok', time: new Date().toISOString(), apps: Object.keys(apps).length });

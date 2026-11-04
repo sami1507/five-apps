@@ -517,6 +517,10 @@ select.input { padding-inline-end: 34px; appearance: none; -webkit-appearance: n
 }
 @media (max-width: 600px) {
   .user-chip { display: none; }
+  /* Wide filter rows scroll sideways inside themselves instead of pushing the whole page. */
+  .segmented { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .segmented::-webkit-scrollbar { display: none; }
+  .segmented button { flex: none; white-space: nowrap; }
   .topbar .search { min-width: 0; flex: 1 1 0; }
   .modal-body { grid-template-columns: minmax(0, 1fr); }
   .detail-grid { grid-template-columns: minmax(0, 1fr); }

@@ -11,8 +11,8 @@ const { tempDir, documents } = require('./fixtures');
 
 const publicDir = path.join(__dirname, '..', 'public');
 
-async function start(dataDir) {
-  const server = createServer({ dataDir, publicDir, log: false });
+async function start(dataDir, options = {}) {
+  const server = createServer({ dataDir, publicDir, log: false, ...options });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const { port } = server.address();
   const base = `http://127.0.0.1:${port}`;
@@ -198,6 +198,25 @@ test('the frontend is served with security headers and a content security policy
 
   const app = await fetch(`${base}/job-tracker/index.html`);
   assert.equal(app.status, 200);
+});
+
+test('BASIC_AUTH protects pages and the API, but not the health check', async (t) => {
+  const dir = tempDir('five-apps-api');
+  const { base, close } = await start(dir, { basicAuth: 'reviewer:s3cret-pass' });
+  t.after(() => { close(); fs.rmSync(dir, { recursive: true, force: true }); });
+
+  const anonymous = await fetch(`${base}/`);
+  assert.equal(anonymous.status, 401);
+  assert.match(anonymous.headers.get('www-authenticate'), /Basic realm="Five apps"/);
+  assert.equal((await fetch(`${base}/api/apps`)).status, 401);
+  assert.equal((await fetch(`${base}/api/health`)).status, 200);
+
+  const wrong = 'Basic ' + Buffer.from('reviewer:guess').toString('base64');
+  assert.equal((await fetch(`${base}/api/apps`, { headers: { Authorization: wrong } })).status, 401);
+
+  const right = 'Basic ' + Buffer.from('reviewer:s3cret-pass').toString('base64');
+  assert.equal((await fetch(`${base}/`, { headers: { Authorization: right } })).status, 200);
+  assert.equal((await fetch(`${base}/api/apps`, { headers: { Authorization: right } })).status, 200);
 });
 
 test('files outside the public folder cannot be read', async (t) => {

@@ -9,6 +9,8 @@ Five complete web applications, each with a polished interface, a validated back
 
 Each app works as a real product: it saves to the server, checks every change, can be installed as an app, and still runs when the server is off.
 
+New to the apps? The [user guide](docs/USER-GUIDE.md) walks through each one screen by screen.
+
 ![Launcher](docs/screenshots/hub.png)
 
 ## The apps
@@ -43,7 +45,7 @@ npm start
 
 Open <http://localhost:3000>. On first use each app loads realistic sample data, saved to `data/` in the project folder.
 
-**Windows:** double-click `Start Apps.bat`. It starts the server and opens the launcher.
+**Windows:** double-click `Start Apps.bat`. It starts the server and opens the launcher. To open one app in its own window, run `scripts/open-app.ps1 -App crm` (or `inventory`, `job-tracker`, `finance`, `doc-assistant`). The script starts the server first if it is not already running.
 
 To start over, use **Settings → Restore demo data** in any app, or delete the `data/` folder while the server is stopped.
 
@@ -59,7 +61,7 @@ To start over, use **Settings → Restore demo data** in any app, or delete the 
 - Rejected changes return `422` with the path and reason for each problem.
 
 **Installable and offline**
-- Each app has a web manifest and a service worker, so it can be installed from Chrome or Edge and opens offline once visited.
+- Each app has a web manifest and a service worker, so it can be installed from Chrome or Edge. If the server is stopped, the installed app still opens and keeps its data in the browser until the server is back.
 - Opening an app straight from disk (`file://`) still works. It keeps its data in the browser instead of on the server.
 
 **Calendar and reminders (Hireboard)**
@@ -93,7 +95,9 @@ Every app has its own endpoints under `/api/<app>/`:
 | GET | `/api/health` | Health check |
 | GET | `/api/apps` | List of apps and whether each has data |
 | GET | `/api/{app}/state` | The app's full document |
+| POST | `/api/{app}/init` | Create the app's first document (sample data) |
 | POST | `/api/{app}/sync` | Apply a validated batch of changes |
+| POST | `/api/{app}/reset` | Replace the document with the sample data |
 | GET | `/api/{app}/summary` | Key figures computed on the server |
 | GET | `/api/job-tracker/calendar.ics` | Calendar feed |
 
@@ -125,6 +129,9 @@ GitHub Actions runs the suite on Node 20, 22 and 24 for every push and pull requ
 | `PORT` | `3000` | Port to listen on |
 | `HOST` | `127.0.0.1` | Address to bind. Use `0.0.0.0` only on a network you trust |
 | `DATA_DIR` | `./data` | Where the app documents are stored |
+| `BASIC_AUTH` | none | Optional `user:password`. When set, every page and API call asks for it. Set it before you use `HOST=0.0.0.0` |
+
+The server warns at startup if it is reachable from the network without `BASIC_AUTH`.
 
 ## Project structure
 
@@ -144,7 +151,9 @@ five-apps/
 │   ├── crm/  inventory/  job-tracker/  finance/  doc-assistant/
 ├── test/                 unit, business-rule and HTTP tests
 ├── scripts/build-pwa.js  regenerates manifests and service workers
-├── docs/                 API, architecture and screenshots
+├── scripts/open-app.ps1  Windows helper: starts the server, opens one app
+├── Start Apps.bat        Windows launcher
+├── docs/                 user guide, API, architecture and screenshots
 └── .github/workflows/    continuous integration
 ```
 
@@ -158,7 +167,7 @@ npm run build:pwa
 
 ## Limits (on purpose)
 
-This is a portfolio project, so a few things are deliberately simple. The [architecture notes](docs/ARCHITECTURE.md#trade-offs-and-what-i-would-change-next) list them with the changes I would make before a real launch: authentication, version checks for concurrent edits, a database instead of JSON files, and pagination for large datasets.
+This is a portfolio project, so a few things are deliberately simple. The [architecture notes](docs/ARCHITECTURE.md#trade-offs-and-what-i-would-change-next) list them with the changes I would make before a real launch: user accounts and roles (the only protection today is the optional shared password, `BASIC_AUTH`), version checks for concurrent edits, a database instead of JSON files, and pagination for large datasets.
 
 ## License
 

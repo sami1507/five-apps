@@ -208,8 +208,22 @@
   }
 
   /* ---------- Shell: icons, mobile sidebar ---------- */
+  /** Fills empty [data-icon] placeholders, including ones that views render later on. */
+  function hydrateIcons(root) {
+    if (!root || root.nodeType !== 1) return;
+    const targets = [];
+    if (root.matches && root.matches('[data-icon]:empty')) targets.push(root);
+    root.querySelectorAll('[data-icon]:empty').forEach((el) => targets.push(el));
+    targets.forEach((el) => { el.innerHTML = icon(el.dataset.icon); });
+  }
+
   function initShell() {
-    $$('[data-icon]').forEach((el) => { el.innerHTML = icon(el.dataset.icon); });
+    hydrateIcons(document.body);
+    if ('MutationObserver' in window) {
+      new MutationObserver((records) => {
+        records.forEach((record) => record.addedNodes.forEach(hydrateIcons));
+      }).observe(document.body, { childList: true, subtree: true });
+    }
     const sidebar = $('.sidebar');
     const backdrop = $('.backdrop');
     const toggle = $('.menu-btn');
