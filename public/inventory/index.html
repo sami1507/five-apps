@@ -120,10 +120,10 @@
           </div>
 
           <div class="toolbar">
-            <div class="segmented" id="product-filter" role="tablist">
-              <button type="button" data-filter="all" class="on">All</button>
-              <button type="button" data-filter="low">Low stock</button>
-              <button type="button" data-filter="out">Out of stock</button>
+            <div class="segmented" id="product-filter" role="group" aria-label="Filter products by stock">
+              <button type="button" data-filter="all" class="on" aria-pressed="true">All</button>
+              <button type="button" data-filter="low" aria-pressed="false">Low stock</button>
+              <button type="button" data-filter="out" aria-pressed="false">Out of stock</button>
             </div>
             <div class="toolbar-group">
               <select class="input narrow" id="product-category" aria-label="Filter by category"></select>
@@ -147,13 +147,13 @@
           </div>
 
           <div class="toolbar">
-            <div class="segmented" id="order-filter" role="tablist">
-              <button type="button" data-filter="all" class="on">All</button>
-              <button type="button" data-filter="pending">Pending</button>
-              <button type="button" data-filter="shipped">Shipped</button>
-              <button type="button" data-filter="delivered">Delivered</button>
-              <button type="button" data-filter="returned">Returned</button>
-              <button type="button" data-filter="cancelled">Cancelled</button>
+            <div class="segmented" id="order-filter" role="group" aria-label="Filter orders by status">
+              <button type="button" data-filter="all" class="on" aria-pressed="true">All</button>
+              <button type="button" data-filter="pending" aria-pressed="false">Pending</button>
+              <button type="button" data-filter="shipped" aria-pressed="false">Shipped</button>
+              <button type="button" data-filter="delivered" aria-pressed="false">Delivered</button>
+              <button type="button" data-filter="returned" aria-pressed="false">Returned</button>
+              <button type="button" data-filter="cancelled" aria-pressed="false">Cancelled</button>
             </div>
           </div>
 

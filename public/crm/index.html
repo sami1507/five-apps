@@ -121,11 +121,11 @@
           </div>
 
           <div class="toolbar">
-            <div class="segmented" id="contact-status" role="tablist">
-              <button type="button" data-status="all" class="on">All</button>
-              <button type="button" data-status="Customer">Customers</button>
-              <button type="button" data-status="Prospect">Prospects</button>
-              <button type="button" data-status="Lead">Leads</button>
+            <div class="segmented" id="contact-status" role="group" aria-label="Filter contacts by status">
+              <button type="button" data-status="all" class="on" aria-pressed="true">All</button>
+              <button type="button" data-status="Customer" aria-pressed="false">Customers</button>
+              <button type="button" data-status="Prospect" aria-pressed="false">Prospects</button>
+              <button type="button" data-status="Lead" aria-pressed="false">Leads</button>
             </div>
             <div class="toolbar-group">
               <select class="input narrow" id="contact-owner" aria-label="Filter by owner"></select>

@@ -86,7 +86,7 @@
             </div>
           </div>
 
-          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload documents">
+          <div class="dropzone" id="dropzone" tabindex="0" role="button">
             <span class="dropzone-ico" data-icon="upload"></span>
             <div>
               <strong>Drop files here or click to browse</strong>
@@ -128,9 +128,9 @@
                   <strong>Document intelligence</strong>
                   <small class="muted" id="chat-mode"></small>
                 </div>
-                <div class="segmented" id="scope" role="tablist">
-                  <button type="button" data-scope="active" class="on">This doc</button>
-                  <button type="button" data-scope="all">All docs</button>
+                <div class="segmented" id="scope" role="group" aria-label="Search scope">
+                  <button type="button" data-scope="active" class="on" aria-pressed="true">This doc</button>
+                  <button type="button" data-scope="all" aria-pressed="false">All docs</button>
                 </div>
               </div>
               <div class="chat-log" id="chat-log" aria-live="polite"></div>

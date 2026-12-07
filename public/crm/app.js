@@ -243,7 +243,7 @@ window.Store.ready.then(function () {
         </div>
         <button type="button" class="btn sm" data-action="goto-pipeline">Open pipeline</button>
       </div>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Largest open deals">
         <table class="table">
           <thead><tr><th>Deal</th><th>Owner</th><th>Stage</th><th class="num">Value</th></tr></thead>
           <tbody>
@@ -270,7 +270,7 @@ window.Store.ready.then(function () {
     $('#contacts-sub').textContent = `${db().contacts.length} contacts · ${rows.length} shown`;
 
     $('#contacts-table').innerHTML = rows.length ? `
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Contacts">
         <table class="table">
           <thead>
             <tr>
@@ -389,7 +389,7 @@ window.Store.ready.then(function () {
           <div class="card-sub">All deals grouped by owner</div>
         </div>
       </div>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Team performance">
         <table class="table">
           <thead>
             <tr><th>Owner</th><th class="num">Open</th><th class="num">Won</th><th class="num">Lost</th><th class="num">Won value</th><th class="num">Win rate</th><th class="num">Weighted</th></tr>
@@ -704,7 +704,7 @@ window.Store.ready.then(function () {
     const segment = e.target.closest('#contact-status [data-status]');
     if (segment) {
       ui.contactStatus = segment.dataset.status;
-      $$('#contact-status button').forEach((b) => b.classList.toggle('on', b === segment));
+      $$('#contact-status button').forEach((b) => U.setOn(b, b === segment));
       renderContacts();
       return;
     }

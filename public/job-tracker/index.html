@@ -94,10 +94,10 @@
           <div class="due-banner" id="due-banner" hidden></div>
 
           <div class="toolbar">
-            <div class="segmented" id="board-filter" role="tablist">
-              <button type="button" data-filter="all" class="on">All</button>
-              <button type="button" data-filter="due">Follow-ups due</button>
-              <button type="button" data-filter="interviews">Upcoming interviews</button>
+            <div class="segmented" id="board-filter" role="group" aria-label="Filter the board">
+              <button type="button" data-filter="all" class="on" aria-pressed="true">All</button>
+              <button type="button" data-filter="due" aria-pressed="false">Follow-ups due</button>
+              <button type="button" data-filter="interviews" aria-pressed="false">Upcoming interviews</button>
             </div>
             <div class="toolbar-group">
               <select class="input narrow" id="company-filter" aria-label="Filter by company"></select>
@@ -126,13 +126,13 @@
           </div>
 
           <div class="toolbar">
-            <div class="segmented" id="list-filter" role="tablist">
-              <button type="button" data-filter="all" class="on">All</button>
-              <button type="button" data-filter="new">New</button>
-              <button type="button" data-filter="applied">Applied</button>
-              <button type="button" data-filter="interview">Interview</button>
-              <button type="button" data-filter="accepted">Accepted</button>
-              <button type="button" data-filter="archived">Archived</button>
+            <div class="segmented" id="list-filter" role="group" aria-label="Filter applications by status">
+              <button type="button" data-filter="all" class="on" aria-pressed="true">All</button>
+              <button type="button" data-filter="new" aria-pressed="false">New</button>
+              <button type="button" data-filter="applied" aria-pressed="false">Applied</button>
+              <button type="button" data-filter="interview" aria-pressed="false">Interview</button>
+              <button type="button" data-filter="accepted" aria-pressed="false">Accepted</button>
+              <button type="button" data-filter="archived" aria-pressed="false">Archived</button>
             </div>
             <div class="toolbar-group">
               <select class="input narrow" id="list-source" aria-label="Filter by source"></select>

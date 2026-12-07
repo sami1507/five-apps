@@ -1,6 +1,6 @@
 // Service worker for Ledgerly: caches the app so it opens offline.
 // Network first (so updates arrive quickly), falling back to the cached copy.
-const CACHE = 'finance-7494a65f80';
+const CACHE = 'finance-ea71ac21d6';
 const ASSETS = [
   "./app.js",
   "./icons/app.ico",

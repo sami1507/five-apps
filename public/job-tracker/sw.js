@@ -1,6 +1,6 @@
 // Service worker for Hireboard: caches the app so it opens offline.
 // Network first (so updates arrive quickly), falling back to the cached copy.
-const CACHE = 'job-tracker-783e743837';
+const CACHE = 'job-tracker-9fb4c134f9';
 const ASSETS = [
   "./app.js",
   "./icons/app.ico",

@@ -1,6 +1,6 @@
 // Service worker for Inventix: caches the app so it opens offline.
 // Network first (so updates arrive quickly), falling back to the cached copy.
-const CACHE = 'inventory-b5a96f8f0e';
+const CACHE = 'inventory-552f2b61ee';
 const ASSETS = [
   "./app.js",
   "./icons/app.ico",

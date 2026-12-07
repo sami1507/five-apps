@@ -147,10 +147,10 @@
             </div>
           </div>
           <div class="toolbar">
-            <div class="segmented" id="tx-type" role="tablist">
-              <button type="button" data-type="all" class="on">All</button>
-              <button type="button" data-type="income">Income</button>
-              <button type="button" data-type="expense">Expenses</button>
+            <div class="segmented" id="tx-type" role="group" aria-label="Filter transactions by type">
+              <button type="button" data-type="all" class="on" aria-pressed="true">All</button>
+              <button type="button" data-type="income" aria-pressed="false">Income</button>
+              <button type="button" data-type="expense" aria-pressed="false">Expenses</button>
             </div>
             <div class="toolbar-group">
               <select class="input narrow" id="tx-account" aria-label="Filter by account"></select>

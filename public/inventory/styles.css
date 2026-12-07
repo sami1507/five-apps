@@ -22,8 +22,11 @@
 .product-main { display: flex; align-items: center; gap: 12px; }
 .product-tile {
   width: 36px; height: 36px; border-radius: 10px; flex: none; display: grid; place-items: center;
-  font-weight: 700; font-size: 12px; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent);
+  font-weight: 700; font-size: 12px; background: color-mix(in srgb, var(--c) 14%, transparent);
+  /* The product's own colour, darkened so the initials read on its tint (4.5:1 or more). */
+  color: color-mix(in srgb, var(--c) 55%, #000);
 }
+[data-theme="dark"] .product-tile { color: color-mix(in srgb, var(--c) 55%, #fff); }
 .product-main strong { display: block; font-weight: 600; }
 .product-main small { display: block; color: var(--muted); font-size: 12px; }
 .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }

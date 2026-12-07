@@ -202,7 +202,8 @@ kbd {
   .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-  .btn-label { display: none; }
+  /* Icon-only on phones, but the button keeps its name for screen readers. */
+  .btn-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .kpi-strip { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
   .kpi strong { font-size: 17px; }
   .iv-form { grid-template-columns: minmax(0, 1fr); }

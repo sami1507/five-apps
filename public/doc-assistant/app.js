@@ -440,7 +440,7 @@ window.Store.ready.then(function () {
         </div>
         <button type="button" class="btn sm primary" data-action="upload"><span data-icon="upload"></span>Upload</button>
       </div>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Library">
         ${rows.length ? `
           <table class="table">
             <thead>
@@ -547,7 +547,7 @@ window.Store.ready.then(function () {
     $('#chat-mode').textContent = ai.apiKey
       ? `Answers by Claude (${modelName()}), with citations`
       : 'Local search · add a Claude key in Settings for fluent answers';
-    $$('#scope [data-scope]').forEach((b) => b.classList.toggle('on', b.dataset.scope === state.scope));
+    $$('#scope [data-scope]').forEach((b) => U.setOn(b, b.dataset.scope === state.scope));
     const log = $('#chat-log');
     if (!state.messages.length) {
       log.innerHTML = emptyState('sparkle', state.docs.length ? 'Ask your first question' : 'Upload a document to start',

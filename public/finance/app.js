@@ -246,7 +246,7 @@ window.Store.ready.then(function () {
         </div>
         <button type="button" class="btn sm" data-action="goto-tx">View all</button>
       </div>
-      <div class="table-wrap">${recent.length ? txTable(recent, true) : emptyState('list', 'No transactions in this period')}</div>`;
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Recent transactions">${recent.length ? txTable(recent, true) : emptyState('list', 'No transactions in this period')}</div>`;
   }
 
   /* ---------- Advisor ---------- */
@@ -391,7 +391,7 @@ window.Store.ready.then(function () {
 
   /* ---------- Transactions ---------- */
   function renderTransactions() {
-    $$('#tx-type [data-type]').forEach((b) => b.classList.toggle('on', b.dataset.type === ui.txType));
+    $$('#tx-type [data-type]').forEach((b) => U.setOn(b, b.dataset.type === ui.txType));
 
     const accountSelect = $('#tx-account');
     accountSelect.innerHTML = ['<option value="all">All accounts</option>', ...db().accounts.map((a) => `<option value="${esc(a.id)}">${esc(a.name)}</option>`)].join('');
@@ -408,7 +408,7 @@ window.Store.ready.then(function () {
     const t = totals(rows);
     $('#tx-sub').textContent = `${num(rows.length)} shown · ${money(t.income)} in, ${money(t.expense)} out, net ${money(t.net)}`;
     $('#tx-table').innerHTML = rows.length
-      ? `<div class="table-wrap">${txTable(rows)}</div>`
+      ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Transactions">${txTable(rows)}</div>`
       : emptyState('list', 'No transactions match', 'Change the filters or add a transaction.',
         '<button type="button" class="btn primary" data-action="new-tx"><span data-icon="plus"></span>Add transaction</button>');
   }

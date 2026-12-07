@@ -2,7 +2,7 @@
 :root {
   --accent: #6d28d9;
   --accent-ink: #ffffff;
-  --income: #059669;
+  --income: #047857; /* 5.5:1 on cards (was #059669, 3.8:1) */
   --expense: #e11d48;
 }
 [data-theme="dark"] {
@@ -102,6 +102,7 @@
   .hide-md { display: none; }
 }
 @media (max-width: 640px) {
-  .btn-label { display: none; }
+  /* Icon-only on phones, but the button keeps its name for screen readers. */
+  .btn-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .advisor-output { max-height: none; }
 }
