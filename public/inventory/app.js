@@ -34,7 +34,8 @@ window.Store.ready.then(function () {
   const isActive = (status) => ACTIVE.includes(status);
   const catColor = (name) => (CATEGORIES.find((c) => c.name === name) || CATEGORIES[0]).color;
   const toNum = (value) => (value === '' || value == null ? NaN : Number(value));
-  const initialsOf = (name) => String(name).split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+  // First letters of the first two words that start with a letter or digit: "Lemon (per kg)" → "LP", not "L(".
+  const initialsOf = (name) => String(name).split(/\s+/).map((w) => w.replace(/^[^\p{L}\p{N}]+/u, '')).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || '?';
 
   /* ---------- Seed data ---------- */
   function seed() {
@@ -228,7 +229,7 @@ window.Store.ready.then(function () {
         </div>
         <button type="button" class="btn sm" data-action="goto-products">All products</button>
       </div>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Products running out of stock">
         <table class="table">
           <thead><tr><th>Product</th><th class="num">In stock</th><th class="num">Reorder at</th><th>Status</th><th class="actions"></th></tr></thead>
           <tbody>
@@ -282,7 +283,7 @@ window.Store.ready.then(function () {
     $('#products-sub').textContent = `${db().products.length} products · ${rows.length} shown · ${low} need restocking`;
 
     $('#products-table').innerHTML = rows.length ? `
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Products">
         <table class="table">
           <thead>
             <tr><th>Product</th><th>Zone</th><th class="num">Price</th><th class="num hide-md">Cost</th><th>Stock</th><th>Status</th><th class="actions"></th></tr>
@@ -323,7 +324,7 @@ window.Store.ready.then(function () {
     $('#orders-sub').textContent = `${db().orders.length} orders · ${rows.length} shown`;
 
     $('#orders-table').innerHTML = rows.length ? `
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Orders">
         <table class="table">
           <thead>
             <tr><th>Order</th><th>Customer</th><th>Date</th><th class="num">Items</th><th class="num">Total</th><th>Status</th><th class="actions"></th></tr>
@@ -754,14 +755,14 @@ window.Store.ready.then(function () {
     const seg = e.target.closest('#product-filter [data-filter]');
     if (seg) {
       ui.productFilter = seg.dataset.filter;
-      $$('#product-filter button').forEach((b) => b.classList.toggle('on', b === seg));
+      $$('#product-filter button').forEach((b) => U.setOn(b, b === seg));
       renderProducts();
       return;
     }
     const orderSeg = e.target.closest('#order-filter [data-filter]');
     if (orderSeg) {
       ui.orderFilter = orderSeg.dataset.filter;
-      $$('#order-filter button').forEach((b) => b.classList.toggle('on', b === orderSeg));
+      $$('#order-filter button').forEach((b) => U.setOn(b, b === orderSeg));
       renderOrders();
       return;
     }

@@ -575,7 +575,7 @@ window.Store.ready.then(function () {
       kpi('star', num(m.offers.length), 'Offers received'),
     ].join('');
     renderBanner(m);
-    $$('#board-filter [data-filter]').forEach((b) => b.classList.toggle('on', b.dataset.filter === ui.boardFilter));
+    $$('#board-filter [data-filter]').forEach((b) => U.setOn(b, b.dataset.filter === ui.boardFilter));
 
     let jobs = db().jobs
       .filter((j) => ui.company === 'all' || j.company === ui.company)
@@ -634,9 +634,9 @@ window.Store.ready.then(function () {
       .filter((j) => ui.listSource === 'all' || j.source === ui.listSource)
       .filter((j) => matchesQuery(j, q)));
     $('#list-sub').textContent = `${num(db().jobs.length)} applications · ${num(rows.length)} shown`;
-    $$('#list-filter [data-filter]').forEach((b) => b.classList.toggle('on', b.dataset.filter === ui.listFilter));
+    $$('#list-filter [data-filter]').forEach((b) => U.setOn(b, b.dataset.filter === ui.listFilter));
     $('#list-table').innerHTML = rows.length ? `
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Applications">
         <table class="table">
           <thead>
             <tr><th>Company</th><th>Status</th><th>Applied</th><th>Follow-up</th><th class="hide-md">Next interview</th><th class="hide-md">Source</th><th class="actions"></th></tr>
@@ -700,7 +700,7 @@ window.Store.ready.then(function () {
         </div>
       </div>
       ${sourceRows.length ? `
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Where your interviews come from">
           <table class="table">
             <thead><tr><th>Source</th><th class="num">Applied</th><th class="num">Interviews</th><th class="num">Offers</th><th>Interview rate</th></tr></thead>
             <tbody>

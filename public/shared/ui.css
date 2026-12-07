@@ -9,13 +9,13 @@
   --border: #e3e8f1;
   --border-strong: #cfd7e6;
   --text: #0f172a;
-  --muted: #64748b;
+  --muted: #5b6779; /* 5.1:1 or more on every light surface (was #64748b, 4.2–4.4:1) */
   --accent: #4f46e5;
   --accent-ink: #ffffff;
-  --success: #059669;
-  --warning: #b45309;
-  --danger: #dc2626;
-  --info: #2563eb;
+  --success: #047857; /* text on surfaces: 4.9:1 or more (was #059669, 3.4:1) */
+  --warning: #9a4708; /* text on tinted chips: 5.4:1 (was #b45309, 4.2:1) */
+  --danger: #b91c1c; /* text on tinted chips: 5.1:1 (was #dc2626, 4.0:1) */
+  --info: #1d4ed8; /* text on tinted chips: 5.4:1 (was #2563eb, 4.4:1) */
   --radius: 18px;
   --radius-sm: 12px;
   --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);

@@ -1,6 +1,6 @@
 // Service worker for Pulse CRM: caches the app so it opens offline.
 // Network first (so updates arrive quickly), falling back to the cached copy.
-const CACHE = 'crm-92300e1378';
+const CACHE = 'crm-4ec2129b0c';
 const ASSETS = [
   "./app.js",
   "./icons/app.ico",

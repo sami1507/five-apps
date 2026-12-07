@@ -1,6 +1,6 @@
 // Service worker for DocPilot: caches the app so it opens offline.
 // Network first (so updates arrive quickly), falling back to the cached copy.
-const CACHE = 'doc-assistant-e6f918a045';
+const CACHE = 'doc-assistant-594a8d96d7';
 const ASSETS = [
   "./app.js",
   "./icons/app.ico",

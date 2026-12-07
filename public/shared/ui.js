@@ -7,6 +7,12 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
+  /** Mark one button of a segmented filter as chosen: the look ("on") and, for screen readers, aria-pressed. */
+  const setOn = (button, on) => {
+    button.classList.toggle('on', on);
+    button.setAttribute('aria-pressed', String(on));
+  };
+
   const esc = (value) =>
     String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -121,7 +127,7 @@
   /* ---------- UI bits ---------- */
   const badge = (text, tone = '') => `<span class="badge ${tone}">${esc(text)}</span>`;
   const avatar = (name = '?', size = '') => {
-    const initials = String(name).trim().split(/\s+/).map((p) => p[0] || '').join('').slice(0, 2).toUpperCase() || '?';
+    const initials = String(name).trim().split(/\s+/).map((p) => p.replace(/^[^\p{L}\p{N}]+/u, '')[0] || '').join('').slice(0, 2).toUpperCase() || '?';
     let hash = 0;
     for (const ch of String(name)) hash = (hash * 31 + ch.charCodeAt(0)) | 0;
     return `<span class="avatar ${size}" style="--h:${Math.abs(hash) % 360}" title="${esc(name)}">${esc(initials)}</span>`;
@@ -454,7 +460,7 @@
   }
 
   window.UI = {
-    $, $$, esc, uid,
+    $, $$, setOn, esc, uid,
     toISO, today, parseISO, addDays, addMonths, daysBetween, monthKey, monthLabel, lastMonths, fmtDate,
     money, num, pct, compact, sum,
     icon, badge, avatar, hbar, progress, emptyState,
