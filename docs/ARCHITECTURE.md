@@ -29,10 +29,10 @@ This document explains how the five apps are put together and why. The short ver
 
 ## Request flow
 
-1. **Startup.** `store.js` calls `GET /api/<app>/state`. If the server answers with the document, the app starts from it. If the server answers `404`, the app has no data yet: it seeds its sample data and sends it with `POST /init`. If nothing answers, the app switches to browser storage.
+1. **Startup.** `store.js` calls `GET /api/<app>/state`. If the server answers with the document, the app starts from it. If the server answers `404`, the app has no data yet: it seeds its sample data and sends it with `POST /init`. If nothing answers, the app uses its last unprotected browser copy or asks the user to reconnect.
 2. **A change.** The app mutates its in-memory copy through `store.update(fn)`. The store clones the data before and after, computes the difference (upserts, deletes and settings), and queues it. After 25 ms the queue is sent as one `POST /sync`. Batches are sent in order, so a slow response cannot overtake a later change.
 3. **Validation.** The server applies the batch to a private copy of the document, validates the whole document against the app's schema, runs the app's business rules, and only then writes. Any failure returns `422` with the paths of the problems, and the stored file is untouched.
-4. **Feedback.** A small badge in the sidebar shows *Saving…*, *All changes saved* or *Changes not saved*. Failures also raise a toast with the first problems.
+4. **Feedback.** A small badge in the sidebar shows *Saving…*, *All changes saved* or *Changes not saved*. A failed save offers retry and draft export. Service workers cache only application files. Protected sessions keep changes in memory.
 
 ## Why these choices
 
@@ -64,7 +64,7 @@ This document explains how the five apps are put together and why. The short ver
 These are deliberate limits of a demo, and I would revisit them before a multi-user product:
 
 - **Single user, no authentication.** Anyone who can reach the server can read and change the data. Adding sessions or OAuth is the first thing to do before exposing it.
-- **Last write wins.** There are no version numbers, so two open tabs editing the same record can overwrite each other. Adding a `version` field and returning `409` on mismatch is a small change.
+- **Concurrent edits.** The UI sends the document ETag in If-Match. The server checks it synchronously before sync or reset. A conflict leaves the draft available for download and manual reconciliation. Clients that omit If-Match keep the original API behaviour.
 - **JSON file storage.** It is fine for one person's data, but a database (SQLite or PostgreSQL) would give indexes, concurrent writers and migrations.
 - **Whole-document reads.** `GET /state` returns everything. Pagination and per-collection reads would matter with large datasets.
 - **Browser-side search and extraction.** DocPilot extracts text in the browser and ranks passages there, so the server stores text but does not search it.

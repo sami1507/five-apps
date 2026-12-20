@@ -176,9 +176,8 @@
           save();
           return;
         }
-        const before = JSON.parse(JSON.stringify(data));
         mutator(data);
-        window.Store.sync(before, data);
+        window.Store.sync(data);
       },
       reset() {
         if (remote) {

@@ -215,21 +215,37 @@ function createServer({ dataDir, publicDir, log = true, basicAuth = null }) {
       throw new ServiceError(405, 'Use GET for app feeds.');
     }
 
+    // Read the body before checking the revision. From the check to the store write
+    // there is no await, so a second request cannot slip between them.
+    const revision = (doc) => '"' + crypto.createHash('sha256').update(JSON.stringify(doc)).digest('hex') + '"';
+    const checkRevision = () => {
+      const expected = req.headers['if-match'];
+      if (expected && expected !== revision(service.getState(appKey))) {
+        throw new ServiceError(412, 'A newer version was saved. Download your draft before reloading.');
+      }
+    };
+    res.setHeader('X-Offline-Storage', basicAuth ? 'disabled' : 'local');
     const now = new Date();
     switch (action) {
-      case 'state':
-        return sendJson(res, 200, service.getState(appKey));
+      case 'state': {
+        const doc = service.getState(appKey);
+        return sendJson(res, 200, doc, { ETag: revision(doc) });
+      }
       case 'summary':
         return sendJson(res, 200, service.summary(appKey, now));
       case 'init': {
         const body = await readJson(req);
-        return sendJson(res, 201, { initialized: true, document: service.init(appKey, body) });
+        const document = service.init(appKey, body);
+        return sendJson(res, 201, { initialized: true, document }, { ETag: revision(document) });
       }
       case 'sync': {
         const body = await readJson(req);
-        return sendJson(res, 200, service.sync(appKey, body));
+        checkRevision();
+        const result = service.sync(appKey, body);
+        return sendJson(res, 200, result, { ETag: revision(service.getState(appKey)) });
       }
       case 'reset':
+        checkRevision();
         return sendJson(res, 200, service.reset(appKey));
       default: {
         const feed = service.route(appKey, action, now);

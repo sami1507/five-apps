@@ -33,6 +33,14 @@ New to the apps? The [user guide](docs/USER-GUIDE.md) walks through each one scr
 | ![Ledgerly dashboard](docs/screenshots/finance-dashboard.png) | ![Ledgerly budgets](docs/screenshots/finance-budgets.png) |
 | ![DocPilot workspace](docs/screenshots/doc-assistant-workspace.png) | |
 
+## Recovery and release checks
+
+Run `npm test` and `npm run build:pwa`. Serve the backend and regenerated frontend together. Use a fresh test DATA_DIR, open every app once online, create a record offline, reload offline and reconnect. Confirm the record appears exactly once after another reload. In Inventory use the Orders view. Install two apps in one browser and confirm both open offline.
+
+Try editing from two open tabs. An outdated save or reset using If-Match receives HTTP 412. Download the draft before choosing **Use server copy**, then reapply the edits manually. Exported JSON is private. Unversioned API clients remain compatible but cannot detect stale writes. The server expects one Node process per data directory. A batch above 500 operations is held for manual review instead of partially applying it. Storage quota failures require keeping the tab open. Protecting an existing installation does not remove older local copies. Use a distinct browser profile for each deployment.
+
+Before upgrading, finish pending syncs, export unresolved drafts, stop the test server and back up DATA_DIR. Existing JSON files need no conversion. Verify the saved counts and one update after restart. For rollback stop writes, restore the previous server and matching public files, then refresh the installed app online. Preserve the newer data separately before restoring any backup.
+
 ## Quick start
 
 Requires **Node.js 20 or newer** (no packages to install).
@@ -61,7 +69,7 @@ To start over, use **Settings → Restore demo data** in any app, or delete the 
 - Rejected changes return `422` with the path and reason for each problem.
 
 **Installable and offline**
-- Each app has a web manifest and a service worker, so it can be installed from Chrome or Edge. If the server is stopped, the installed app still opens and keeps its data in the browser until the server is back.
+- Install each app from Chrome or Edge and open it once online. On an unprotected local server, the last confirmed data and unsent edits are stored on that browser. Use only demo data on a trusted device. Offline changes retry on reconnect. With BASIC_AUTH, protected documents stay out of persistent browser storage. Keep the tab open and retry before leaving.
 - Opening an app straight from disk (`file://`) still works. It keeps its data in the browser instead of on the server.
 
 **Calendar and reminders (Hireboard)**
@@ -167,7 +175,7 @@ npm run build:pwa
 
 ## Limits (on purpose)
 
-This is a portfolio project, so a few things are deliberately simple. The [architecture notes](docs/ARCHITECTURE.md#trade-offs-and-what-i-would-change-next) list them with the changes I would make before a real launch: user accounts and roles (the only protection today is the optional shared password, `BASIC_AUTH`), version checks for concurrent edits, a database instead of JSON files, and pagination for large datasets.
+This is a portfolio project, so a few things are deliberately simple. The [architecture notes](docs/ARCHITECTURE.md#trade-offs-and-what-i-would-change-next) list them with the changes I would make before a real launch: user accounts and roles (the only protection today is the optional shared password, `BASIC_AUTH`), a database instead of JSON files, and pagination for large datasets.
 
 ## License
 
