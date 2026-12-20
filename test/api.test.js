@@ -229,3 +229,29 @@ test('files outside the public folder cannot be read', async (t) => {
   assert.doesNotMatch(attempt.text, /"name": "five-apps"/);
   assert.equal((await fetch(`${base}/does-not-exist.html`)).status, 404);
 });
+
+test('stale sync and reset cannot replace a newer saved document', async (t) => {
+  const dir = tempDir('five-apps-concurrency');
+  const { base, close } = await start(dir);
+  t.after(async () => { await close(); fs.rmSync(dir, { recursive: true, force: true }); });
+  const doc = documents.crm();
+  const init = await call(base, 'POST', '/api/crm/init', doc);
+  const revision = init.headers.get('etag');
+  assert.ok(revision);
+  const state = () => call(base, 'GET', '/api/crm/state');
+  assert.equal((await state()).headers.get('etag'), revision);
+  const post = (action, status) => fetch(base + '/api/crm/' + action, {
+    method: 'POST', headers: { 'If-Match': revision, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ops: [{ op: 'upsert', collection: 'contacts',
+      record: { ...doc.contacts[0], status } }] }),
+  });
+  const responses = await Promise.all([post('sync', 'Customer'), post('sync', 'Customer')]);
+  assert.deepEqual(responses.map(r => r.status).sort(), [200, 412]);
+  const current = responses.find(r => r.ok).headers.get('etag');
+  assert.notEqual(current, revision);
+  assert.equal((await post('sync', doc.contacts[0].status)).status, 412);
+  assert.equal((await post('reset')).status, 412);
+  const after = await state();
+  assert.equal(after.headers.get('etag'), current);
+  assert.equal(after.json.contacts[0].status, 'Customer');
+});
